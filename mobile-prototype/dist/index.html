@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hello.io — Праздник ДР v0.7</title><link rel="icon" href="data:,"><style>body{margin:0}</style></head><body><div id="hello-v07" data-theme="light" lang="ru">
+  <div class="app-shell">
+    <header class="brand-bar">
+      <span class="wordmark" aria-label="Hello.io">hello<span>.io</span><i></i></span>
+      <div class="brand-tools"><span class="version">ДЕМО · v0.7</span><button type="button" class="icon-button cursor-interaction" data-theme-toggle aria-label="Включить тёмную тему"></button></div>
+    </header>
+    <nav class="demo-nav" aria-label="Демонстрационные представления">
+      <button type="button" class="cursor-interaction" data-view="admin">Администратор</button>
+      <button type="button" class="cursor-interaction" data-view="animator">Аниматор</button>
+    </nav>
+    <div data-room-picker></div>
+    <div data-notice class="notice" role="status" hidden></div>
+    <main data-main></main>
+    <footer class="app-footer">Hello.io <span>Мобильный прототип · v0.7</span></footer>
+  </div>
+  <dialog aria-labelledby="hello-dialog-title"></dialog>
+</div>
+
+<style>
+#hello-v07{color-scheme:light;--hello-bg:#FFF9F2;--hello-card:#FFFFFF;--hello-info:#F7F0E8;--hello-text:#242127;--hello-muted:#6F6561;--hello-border:#EADFD2;--hello-accent:#FF6A1A;--hello-on-accent:#242127;--hello-tint:#FFF0DD;--hello-on-tint:#89501A;--hello-done:#18794E;--hello-playing:#245D96;--hello-segment:#EBE2D9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}#hello-v07[data-theme=dark]{color-scheme:dark;--hello-bg:#14171C;--hello-card:#1D222B;--hello-info:#282F3A;--hello-text:#F6F2EC;--hello-muted:#B9C1CB;--hello-border:#3C4551;--hello-accent:#FF914D;--hello-on-accent:#1B1D22;--hello-tint:#3B2922;--hello-on-tint:#FFD3B3;--hello-done:#6DDDAB;--hello-playing:#8BC7F3;--hello-segment:#3C4551}#hello-v07 *{box-sizing:border-box}#hello-v07{margin:0;background:var(--hello-bg);color:var(--hello-text);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}#hello-v07 button,#hello-v07 input{font:inherit}#hello-v07 button{color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#hello-v07 button:disabled{cursor:default;opacity:.48}#hello-v07 button,#hello-v07 a,#hello-v07 input{outline-offset:4px}#hello-v07 button:focus-visible,#hello-v07 a:focus-visible,#hello-v07 input:focus-visible{outline:3px solid var(--hello-playing)}#hello-v07 button svg{flex-shrink:0}#hello-v07 a{color:inherit}#hello-v07 h1,#hello-v07 h2,#hello-v07 h3,#hello-v07 p{margin:0}#hello-v07 h1{font-size:28px;letter-spacing:-.9px;line-height:1.18;font-weight:760}#hello-v07 h2{font-size:22px;letter-spacing:-.55px;line-height:1.3}#hello-v07 h3{font-size:16px}#hello-v07 p{line-height:1.6}#hello-v07 .app-shell{width:100%;max-width:480px;min-height:100svh;margin:auto;padding:0 22px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column}#hello-v07 .brand-bar{height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:env(safe-area-inset-top)}#hello-v07 .wordmark{font-size:29px;font-weight:850;letter-spacing:-1.7px;text-decoration:none;display:flex;align-items:baseline}#hello-v07 .wordmark span{font-weight:500}#hello-v07 .wordmark i{height:7px;width:7px;border-radius:50%;background:var(--hello-accent);margin-left:4px}#hello-v07 .brand-tools{display:flex;align-items:center;gap:10px}#hello-v07 .version{font-size:10px;font-weight:750;letter-spacing:1.1px;color:var(--hello-muted)}#hello-v07 .icon-button{border:1px solid var(--hello-border);border-radius:14px;background:var(--hello-card);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}#hello-v07 .demo-nav{display:flex;border:1px solid var(--hello-border);border-radius:14px;padding:4px;gap:2px;background:var(--hello-info);margin-bottom:29px}#hello-v07 .demo-nav button{flex:1;border:0;background:none;min-height:40px;border-radius:10px;font-size:12px;font-weight:650;padding:7px 4px;color:var(--hello-muted)}#hello-v07 .demo-nav button[aria-current=page]{background:var(--hello-card);color:var(--hello-text);box-shadow:0 2px 5px #00000008}#hello-v07 main{flex:1;outline:none}#hello-v07 main:focus{outline:none}#hello-v07 .eyebrow{color:var(--hello-muted);text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:750;margin-bottom:9px}#hello-v07 .page-heading{margin-bottom:24px}#hello-v07 .subtitle{color:var(--hello-muted);font-size:13px;margin-top:8px}#hello-v07 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-bottom:1px solid var(--hello-border);margin-bottom:25px}#hello-v07 .tabs button{border:0;background:none;position:relative;min-height:48px;color:var(--hello-muted);font-size:14px;font-weight:650;padding:10px 0 14px}#hello-v07 .tabs button[aria-selected=true]{color:var(--hello-text)}#hello-v07 .tabs button[aria-selected=true]:after{content:"";position:absolute;height:3px;left:8px;right:8px;bottom:-1px;border-radius:3px;background:var(--hello-accent)}#hello-v07 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}#hello-v07 .section-description{font-size:14px;color:var(--hello-muted);margin-bottom:21px}#hello-v07 .theme-list{display:grid;gap:12px}#hello-v07 .theme-card{width:100%;padding:0;display:flex;align-items:center;text-align:left;border:1px solid var(--hello-border);border-radius:18px;background:var(--hello-card);overflow:hidden;min-height:98px}#hello-v07 .theme-card[aria-checked=true]{border:2px solid var(--hello-accent);background:var(--hello-tint)}#hello-v07 .theme-thumb{width:106px;height:96px;flex-shrink:0;overflow:hidden}#hello-v07 .theme-thumb .scene{height:100%;width:100%;object-fit:cover;transform:scale(1.45);transform-origin:50% 35%}#hello-v07 .theme-copy{flex:1;padding:12px 14px}#hello-v07 .theme-copy strong{display:block;font-size:17px}#hello-v07 .theme-copy small{display:block;font-size:11px;color:var(--hello-muted);margin-top:4px}#hello-v07 .selection-dot{width:24px;height:24px;border:1px solid var(--hello-border);border-radius:50%;margin-right:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0}#hello-v07 .theme-card[aria-checked=true] .selection-dot{background:var(--hello-accent);border-color:var(--hello-accent);color:var(--hello-on-accent)}#hello-v07 .actions{display:grid;gap:11px;margin-top:23px}#hello-v07 .button{border:1px solid var(--hello-border);background:var(--hello-card);min-height:54px;border-radius:15px;font-weight:700;font-size:15px;padding:13px 17px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;width:100%;line-height:1.35}#hello-v07 .button.primary{border-color:var(--hello-accent);background:var(--hello-accent);color:var(--hello-on-accent)}#hello-v07 .button.ghost{background:transparent}#hello-v07 .button.text-button{border-color:transparent;background:none;color:var(--hello-muted);font-weight:550}#hello-v07 .button.compact{width:auto;min-height:44px;font-size:13px;padding:9px 13px;border-radius:12px}#hello-v07 .button.demo-action{min-height:44px;font-size:13px;font-weight:550;border-style:dashed;background:transparent;color:var(--hello-muted)}#hello-v07 .helper{font-size:11px;color:var(--hello-muted);text-align:center;margin-top:15px;line-height:1.6}#hello-v07 .app-footer{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:19px;border-top:1px solid var(--hello-border);font-size:11px;color:var(--hello-muted);font-weight:650}#hello-v07 .app-footer span{font-weight:400}#hello-v07 .counter{background:var(--hello-tint);color:var(--hello-on-tint);border-radius:9px;padding:5px 10px;font-size:13px;font-weight:650}#hello-v07 .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}#hello-v07 .photo-card{position:relative;aspect-ratio:1.2;background:var(--hello-info);border:1px solid var(--hello-border);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:var(--hello-muted)}#hello-v07 .photo-card>svg{opacity:.6}#hello-v07 .photo-card span{font-size:13px}#hello-v07 .photo-card button{position:absolute;right:4px;top:4px;border:0;background:none;width:44px;height:44px;display:grid;place-items:center}#hello-v07 .empty-state{padding:28px 18px;text-align:center;background:var(--hello-card);border:1px dashed var(--hello-border);border-radius:18px}#hello-v07 .empty-icon{display:inline-grid;place-items:center;width:68px;height:68px;border-radius:22px;background:var(--hello-tint);color:var(--hello-on-tint);margin-bottom:14px}#hello-v07 .empty-state p{font-size:13px;color:var(--hello-muted);margin-top:6px}#hello-v07 .field-label{display:block;font-weight:650;font-size:13px;margin:22px 0 8px}#hello-v07 input{border:1px solid var(--hello-border);background:var(--hello-card);color:var(--hello-text);border-radius:13px;width:100%;height:54px;padding:0 15px;font-size:16px}#hello-v07 input::placeholder{color:var(--hello-muted)}#hello-v07 .file-card{display:flex;align-items:center;gap:14px;padding:21px;border:1px solid var(--hello-border);background:var(--hello-card);border-radius:18px}#hello-v07 .file-icon{background:var(--hello-tint);color:var(--hello-on-tint);width:52px;height:60px;border-radius:13px;display:grid;place-items:center;flex-shrink:0}#hello-v07 .file-copy{min-width:0}#hello-v07 .file-copy strong{display:block;overflow-wrap:anywhere;font-size:15px}#hello-v07 .file-copy small{display:flex;gap:5px;align-items:center;color:var(--hello-done);font-size:12px;margin-top:6px}#hello-v07 .summary-card{border:1px solid var(--hello-border);border-radius:18px;background:var(--hello-card);padding:3px 19px}#hello-v07 .summary-row{display:flex;gap:14px;padding:19px 0;align-items:center}#hello-v07 .summary-row+.summary-row{border-top:1px solid var(--hello-border)}#hello-v07 .summary-row>svg{color:var(--hello-muted)}#hello-v07 .summary-row div{min-width:0}#hello-v07 .summary-row small{display:block;color:var(--hello-muted);font-size:12px}#hello-v07 .summary-row strong{display:block;margin-top:3px;font-size:15px;overflow-wrap:anywhere}#hello-v07 .info-block{background:var(--hello-info);border-radius:16px;padding:19px 18px;font-size:14px;line-height:1.65;display:flex;gap:12px}#hello-v07 .info-block>svg{flex-shrink:0;margin-top:2px;color:var(--hello-muted)}#hello-v07 .info-block.success{color:var(--hello-done)}#hello-v07 .info-block strong{display:block;margin-bottom:3px}#hello-v07 .intro-top{display:flex;align-items:center;justify-content:space-between;color:var(--hello-muted);font-size:13px}#hello-v07 .intro-top button{border:0;background:none;min-height:44px;color:var(--hello-muted);font-size:13px;padding:8px}#hello-v07 .intro-progress{display:flex;gap:6px;margin:8px 0 28px}#hello-v07 .intro-progress span{flex:1;height:4px;background:var(--hello-segment);border-radius:3px}#hello-v07 .intro-progress span.filled{background:var(--hello-accent)}#hello-v07 .intro-illustration{height:208px;display:flex;align-items:center;justify-content:center;border:1px solid var(--hello-border);border-radius:24px;background:var(--hello-tint);color:var(--hello-on-tint);position:relative;overflow:hidden;margin-bottom:27px}#hello-v07 .intro-illustration:before,#hello-v07 .intro-illustration:after{content:"";position:absolute;width:180px;height:180px;border:1px solid var(--hello-border);border-radius:50%;opacity:.7}#hello-v07 .intro-illustration:after{width:270px;height:270px}#hello-v07 .intro-illustration>svg{z-index:1;stroke-width:1.2}#hello-v07 .intro-content h1{font-size:29px;max-width:340px;margin-bottom:15px}#hello-v07 .intro-content p{color:var(--hello-muted);font-size:15px;min-height:96px}#hello-v07 .party-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:23px}#hello-v07 .party-heading h1{font-size:27px}#hello-v07 .party-heading .subtitle{font-size:12px}#hello-v07 .stage-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}#hello-v07 .stage-count{font-size:10px;letter-spacing:1.5px;color:var(--hello-muted);font-weight:750}#hello-v07 .status{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:var(--hello-muted)}#hello-v07 .status.playing{color:var(--hello-playing)}#hello-v07 .status.done{color:var(--hello-done)}#hello-v07 .stage-progress{display:flex;gap:8px;margin-bottom:8px}#hello-v07 .stage-progress button{flex:1;min-width:0;height:44px;border:0;background:none;display:flex;align-items:center;padding:0}#hello-v07 .stage-progress button span{width:100%;height:8px;border-radius:6px;background:var(--hello-segment)}#hello-v07 .stage-progress button.completed span{background:var(--hello-done)}#hello-v07 .stage-progress button[aria-current=step] span{background:var(--hello-accent)}#hello-v07 .story-card{position:relative;border-radius:21px;overflow:hidden;background:#28323c;aspect-ratio:1.48;margin-bottom:18px}#hello-v07 .story-card>.scene{width:100%;height:100%;display:block;object-fit:cover}#hello-v07 .story-card h2{position:absolute;left:21px;right:20px;bottom:22px;color:#FFFFFF;font-size:25px;line-height:1.17;letter-spacing:-.6px;font-weight:750;text-shadow:0 1px 5px #10151c;max-width:335px}#hello-v07 .art-label{position:absolute;top:13px;left:14px;color:#fff;font-size:9px;letter-spacing:.6px;background:#10151c9e;padding:4px 7px;border-radius:6px}#hello-v07 .party-actions{margin-top:17px}#hello-v07 .demo-caption{text-align:center;color:var(--hello-muted);font-size:10px;margin-top:11px}#hello-v07 .active-notice{background:var(--hello-tint);color:var(--hello-on-tint);padding:16px;border-radius:16px;margin-top:16px;font-size:13px}#hello-v07 .active-notice button{margin-top:12px}#hello-v07 .playing-symbol{display:inline-flex;gap:3px;align-items:center;height:20px}#hello-v07 .playing-symbol i{display:block;width:3px;height:12px;background:currentColor;border-radius:3px;animation:levels 1s ease-in-out infinite alternate}#hello-v07 .playing-symbol i:nth-child(2){height:19px;animation-delay:.3s}#hello-v07 .playing-symbol i:nth-child(3){height:8px;animation-delay:.6s}@keyframes levels{to{transform:scaleY(.5)}}#hello-v07 dialog{color:var(--hello-text);background:var(--hello-card);border:1px solid var(--hello-border);border-radius:24px;padding:23px;width:calc(100% - 24px);max-width:440px;max-height:85svh;overscroll-behavior:contain}#hello-v07 dialog::backdrop{background:#10151c80;backdrop-filter:blur(4px)}#hello-v07 .dialog-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}#hello-v07 .dialog-heading h2{font-size:23px}#hello-v07 .stage-menu-list{display:grid;gap:8px}#hello-v07 .stage-menu-item{display:flex;gap:13px;align-items:center;border:1px solid var(--hello-border);background:var(--hello-bg);border-radius:14px;padding:15px 12px;width:100%;text-align:left}#hello-v07 .stage-menu-item[aria-current=step]{border-color:var(--hello-accent);background:var(--hello-tint)}#hello-v07 .stage-number{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--hello-border);border-radius:10px;font-size:13px;flex-shrink:0}#hello-v07 .stage-menu-item strong{display:block;font-size:13px;margin-bottom:5px}#hello-v07 .stage-menu-item .status{font-size:11px}#hello-v07 dialog .button{margin-top:16px}#hello-v07 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(min-width:600px){#hello-v07{padding:26px 0}#hello-v07 .app-shell{border:1px solid var(--hello-hello-border);border-radius:28px;min-height:870px;padding:0 28px 24px;background:var(--hello-hello-bg);box-shadow:0 15px 70px #24212708}#hello-v07 .brand-bar{height:88px}}@media(max-width:359px){#hello-v07 .app-shell{padding-left:16px;padding-right:16px}#hello-v07 .demo-nav button{font-size:11px}#hello-v07 .theme-thumb{width:85px}#hello-v07 .theme-copy{padding:10px}#hello-v07 .story-card h2{font-size:22px}#hello-v07 .stage-meta{align-items:flex-start}#hello-v07 .stage-count{font-size:9px}#hello-v07 .status{font-size:11px}#hello-v07 .brand-tools{gap:7px}#hello-v07 .intro-content h1{font-size:27px}}@media(prefers-reduced-motion:reduce){#hello-v07 *,#hello-v07 *:before,#hello-v07 *:after{animation:none!important;scroll-behavior:auto!important}}#hello-v07{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:0;padding:0;border-radius:24px;overflow-wrap:break-word}#hello-v07 .app-shell{min-height:0;box-shadow:none;padding-bottom:24px}#hello-v07 .demo-nav button{min-height:44px;font-size:13px}#hello-v07 .demo-nav button[aria-pressed=true]{background:var(--hello-card);color:var(--hello-text);box-shadow:0 2px 5px #00000008}#hello-v07 .version{font-size:11px}#hello-v07 .eyebrow{font-size:11px}#hello-v07 .helper{font-size:12px}#hello-v07 .stage-count{font-size:11px}#hello-v07 .status{font-size:13px}#hello-v07 .room-list{display:grid;gap:14px}#hello-v07 .room-card{padding:18px;border:1px solid var(--hello-border);border-radius:20px;background:var(--hello-card)}#hello-v07 .room-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}#hello-v07 .room-card h2{font-size:20px;letter-spacing:-.4px}#hello-v07 .room-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:var(--hello-muted)}#hello-v07 .room-status.free,#hello-v07 .room-status.ready{color:var(--hello-done)}#hello-v07 .room-status.active{color:var(--hello-playing)}#hello-v07 .room-status.awaiting{color:var(--hello-on-tint)}#hello-v07 .room-details{font-size:14px;margin-top:12px;overflow-wrap:anywhere}#hello-v07 .room-meta{font-size:12px;color:var(--hello-muted);margin:5px 0 0}#hello-v07 .room-card .button{margin-top:16px;min-height:48px;font-size:14px}#hello-v07 .room-reminder{color:var(--hello-on-tint);background:var(--hello-tint);border-radius:10px;padding:12px;margin-top:12px;font-size:14px}#hello-v07 .back-link{width:auto;min-height:44px;border:0;background:none;color:var(--hello-muted);justify-content:flex-start;padding:0;font-size:13px;margin-bottom:12px}#hello-v07 .name-field{display:flex;gap:8px;align-items:center}#hello-v07 .name-field input{min-width:0}#hello-v07 .field-label span{font-weight:400;color:var(--hello-muted);font-size:12px}#hello-v07 .tabs button[aria-current=step]{color:var(--hello-text)}#hello-v07 .tabs button[aria-current=step]:after{content:"";position:absolute;height:3px;left:8px;right:8px;bottom:-1px;border-radius:3px;background:var(--hello-accent)}#hello-v07 .selection-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}#hello-v07 .selection-tools strong{font-size:13px;flex:1;min-width:90px}#hello-v07 .photo-grid{gap:10px}#hello-v07 .photo-card{overflow:hidden;aspect-ratio:1.15;display:block}#hello-v07 .photo-card>svg,#hello-v07 .photo-card>img{width:100%;height:100%;object-fit:cover;opacity:1}#hello-v07 .photo-card>span:not(.image-error){position:absolute;bottom:0;left:0;right:0;padding:8px 10px;color:#fff;background:#10151cc7;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hello-v07 .photo-card input{position:absolute;top:3px;right:3px;width:44px;height:44px;margin:0;accent-color:var(--hello-accent);box-shadow:none;border:0}#hello-v07 .photo-card.is-selected{outline:2px solid var(--hello-accent);outline-offset:1px}#hello-v07 .upload-button{position:relative;overflow:hidden}#hello-v07 .upload-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0}#hello-v07 .upload-button:focus-within{outline:3px solid var(--hello-playing);outline-offset:3px}#hello-v07 .upload-button.disabled{opacity:.5}#hello-v07 .track-list{list-style:none;padding:0;display:grid;gap:10px;margin:0}#hello-v07 .file-card{padding:13px;gap:10px}#hello-v07 .file-card .file-copy{flex:1}#hello-v07 .file-card .icon-button{flex-shrink:0}#hello-v07 .track-number{width:28px;flex-shrink:0;text-align:center;color:var(--hello-on-tint);font-weight:700}#hello-v07 .summary-row{gap:10px}#hello-v07 .summary-row>div{flex:1}#hello-v07 .edit-link{border:0;background:none;color:var(--hello-on-tint);min-height:44px;padding:8px 0 8px 8px;font-size:12px;flex-shrink:0}#hello-v07 .summary-playlist{padding-left:26px;margin:18px 0;color:var(--hello-muted);font-size:14px}#hello-v07 .summary-playlist li{padding:6px;overflow-wrap:anywhere}#hello-v07 .detail-status{margin-top:14px}#hello-v07 .stage-status-list{margin:22px 0;display:grid;gap:15px}#hello-v07 .stage-status-list>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-size:13px}#hello-v07 .stage-status-list>div>span:first-child{max-width:235px}#hello-v07 .room-picker{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:12px;color:var(--hello-muted);padding:11px 13px;background:var(--hello-info);border-radius:13px;margin-top:-12px;margin-bottom:24px}#hello-v07 .room-picker select{font:inherit;font-size:16px;color:var(--hello-text);background:var(--hello-card);border:1px solid var(--hello-border);border-radius:9px;min-height:44px;padding:6px 12px;max-width:66%}#hello-v07 .notice{padding:12px 14px;border:1px solid var(--hello-border);border-radius:12px;background:var(--hello-tint);color:var(--hello-on-tint);font-size:13px;margin-bottom:20px}#hello-v07 .notice[hidden]{display:none}#hello-v07 .party-heading>div{min-width:0}#hello-v07 .party-heading .subtitle{overflow-wrap:anywhere;line-height:1.6}#hello-v07 .party-heading .button{flex-shrink:0}#hello-v07 .demo-track-picker{display:grid;gap:8px;margin-top:18px}#hello-v07 .demo-track-picker .button{margin:0;font-size:14px;text-align:left;justify-content:flex-start}#hello-v07 .picker-count{margin:12px 0;font-size:13px;color:var(--hello-muted)}#hello-v07 dialog p{font-size:14px;color:var(--hello-muted)}#hello-v07 dialog .actions .button{margin:0}#hello-v07 .projector-photo{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:1.35;background:var(--hello-info)}#hello-v07 .projector-photo>svg,#hello-v07 .projector-photo>img{display:block;width:100%;height:100%;object-fit:cover}#hello-v07 .projector-name{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#10151ce6);padding:35px 20px 20px;color:#fff;font-size:27px;font-weight:750;line-height:1.15;overflow-wrap:anywhere}#hello-v07 .output-empty{min-height:140px;border:1px dashed var(--hello-border);border-radius:20px;display:grid;place-items:center;color:var(--hello-muted);background:var(--hello-info)}#hello-v07 .output-audio{display:flex;align-items:center;gap:12px;padding:17px 0;margin-top:5px}#hello-v07 .output-audio>svg{color:var(--hello-on-tint);flex-shrink:0}#hello-v07 .output-audio strong{font-size:14px;display:block;overflow-wrap:anywhere}#hello-v07 .output-audio span{display:block;font-size:12px;color:var(--hello-muted);margin-top:3px}#hello-v07 .output-queue{margin:0 0 20px;padding:0;list-style-position:inside;border:1px solid var(--hello-border);border-radius:14px;overflow:hidden;font-size:13px}#hello-v07 .output-queue li{padding:12px 14px;overflow-wrap:anywhere}#hello-v07 .output-queue li.current{background:var(--hello-tint);color:var(--hello-on-tint)}#hello-v07 .output-queue li+li{border-top:1px solid var(--hello-border)}#hello-v07 .output-queue svg{float:right;margin-top:4px}#hello-v07 .image-error{display:grid;place-items:center;width:100%;height:100%;font-size:12px;padding:12px}#hello-v07 .app-footer{margin-top:28px}#hello-v07 .demo-caption{font-size:11px}#hello-v07 .info-block{font-size:15px}#hello-v07 .button.text-button{font-size:14px}#hello-v07 .theme-copy small{font-size:12px}#hello-v07 .theme-copy{min-width:0}@media(min-width:600px){#hello-v07{padding:16px 0}#hello-v07 .app-shell{min-height:0}}@media(max-width:359px){#hello-v07 .demo-nav button{font-size:11px}#hello-v07 .room-card{padding:14px}#hello-v07 .room-status{font-size:11px}#hello-v07 .room-card h2{font-size:18px}#hello-v07 .stage-meta{flex-wrap:wrap}#hello-v07 .party-heading h1{font-size:24px}#hello-v07 .room-picker{gap:6px}#hello-v07 .version{font-size:10px}#hello-v07 .file-card{padding:11px}#hello-v07 .summary-row .edit-link{font-size:11px}}#hello-v07 .media-details{border-top:1px solid var(--hello-border);padding:14px 0}#hello-v07 .media-details summary{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:650;list-style:none}#hello-v07 .media-details summary::-webkit-details-marker{display:none}#hello-v07 .media-details summary span:first-of-type{margin-left:auto;font-size:13px;color:var(--hello-muted)}#hello-v07 .media-details .chevron{font-size:24px;transition:transform .15s}#hello-v07 .media-details[open] .chevron{transform:rotate(180deg)}#hello-v07 .media-details .button{margin-top:12px}#hello-v07 .name-field{margin-bottom:26px}#hello-v07 .qa-panel{margin-top:24px}#hello-v07 .qa-panel p{font-size:12px;color:var(--hello-muted);margin:12px 0}#hello-v07 .qa-buttons{display:flex;gap:10px}#hello-v07 .qa-buttons .button{flex:1}#hello-v07 .demo-nav button{ min-width: 0; white-space: normal; line-height: 1.3; overflow-wrap: anywhere; }#hello-v07 .demo-nav button:disabled,#hello-v07 .tabs button:disabled{ opacity: .45; cursor: not-allowed; }#hello-v07 .room-picker{ position: relative; }#hello-v07 .room-picker select{ appearance: none; -webkit-appearance: none; padding-right: 36px; }#hello-v07 .room-picker::after{ content: ""; position: absolute; right: 27px; top: 50%; width: 7px; height: 7px; border-right: 1.5px solid var(--hello-text); border-bottom: 1.5px solid var(--hello-text); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+</style>
+<script>
+(()=>{
+const THEMES = { voxels: 'Воксели', space2: 'Спейс 2', dino: 'Дино' };
+const STAGES = [
+  { title: 'Знакомство с Лисом и злодеем', instruction: 'Рассади детей за столом. Когда все будут готовы, запусти знакомство с Лисом и главным злодеем.', action: 'Начать знакомство' },
+  { title: 'Возвращение в комнату', instruction: 'Приключения в парке подошли к концу? Вернись с детьми в комнату, рассади всех за столом и запусти приветствие Лиса.', action: 'Запустить приветствие' },
+  { title: 'Приключение на столе', instruction: 'Собери детей вокруг интерактивного стола и начни игру. Мини-игры сменятся автоматически.', action: 'Начать игру' },
+  { title: 'Поздравление именинника', instruction: 'Собери детей за столом. Когда все будут готовы, запусти финальное поздравление Лиса.', action: 'Запустить поздравление' },
+];
+const STATUS = { ready: 'Готов к запуску', playing: 'В процессе', stopped: 'Остановлено', done: 'Завершено' };
+const MENU_STATUS = { ready: 'Не запускался', playing: 'В процессе', stopped: 'Остановлен', done: 'Завершен' };
+const ROOM_STATUS = { free:'Свободна', draft:'Подготовка', ready:'Готова к празднику', active:'Идет праздник', awaiting:'Ожидает завершения' };
+const DEMO_TRACKS = [
+  {key:'demo-sun',name:'Солнечный день.mp3',duration:12},
+  {key:'demo-party',name:'Праздничное настроение.mp3',duration:14},
+  {key:'demo-friends',name:'Вместе с друзьями.mp3',duration:10},
+  {key:'demo-dance',name:'Танцуем!.mp3',duration:16},
+  {key:'demo-stars',name:'Звёздный вечер.mp3',duration:11},
+];
+const readyStates = () => ['ready','ready','ready','ready'];
+const currentRoom = s => s.rooms.find(r=>r.id===s.roomId);
+const activeStage = session => session ? session.states.indexOf('playing') : -1;
+const playable = room => !!room?.session && ['ready','active','awaiting'].includes(room.status);
+const context = (s,room=currentRoom(s)) => ({roomId:room.id,sessionId:room.session?.id});
+const offOutput = () => ({mode:'off',stage:null,slideIndex:null,slideElapsed:0,trackIndex:null,trackElapsed:0,trackCycle:0,generation:0});
+function newSession(s) {
+  return {id:++s.sessionSequence,theme:null,name:'',photos:[],tracks:[],mediaSequence:0,section:0,
+    selecting:false,selected:[],states:readyStates(),stage:0,intro:0,introSeen:false,introReturn:0,
+    starts:[0,0,0,0],lastCommandAt:-Infinity,output:offOutput()};
+}
+function enterIdle(session) {
+  const generation=session.output.generation+1;
+  session.output={mode:'idle/slideshow',stage:null,slideIndex:session.photos.length?0:null,slideElapsed:0,
+    trackIndex:session.tracks.length?0:null,trackElapsed:0,trackCycle:0,generation};
+}
+function createState({demo=true,roomCount=4}={}) {
+  const s={version:7,view:'admin',screen:'rooms',roomId:1,appearance:'light',sessionSequence:0,
+    rooms:Array.from({length:roomCount},(_,i)=>({id:i+1,name:`Party Room ${i+1}`,status:'free',session:null}))};
+  if(demo) for(const [index,theme,name,status,tracks] of [[1,'dino','','draft',1],[2,'voxels','Аня','ready',2],[3,'space2','','active',4]]){
+    const r=s.rooms[index];if(!r)continue;
+    r.session=newSession(s);r.status=status;
+    const p=r.session;p.theme=theme;p.name=name;
+    p.photos=Array.from({length:index===1?2:3},(_,n)=>({id:++p.mediaSequence,name:`Демо-фото ${n+1}`,demo:n+index*3}));
+    p.tracks=DEMO_TRACKS.slice(0,tracks).map(t=>({...t,id:++p.mediaSequence,source:'demo'}));
+    if(status==='ready')enterIdle(p);
+    if(status==='active'){
+      p.states=['done','playing','ready','ready'];p.stage=1;p.starts=[1,1,0,0];p.introSeen=true;
+      p.output={...offOutput(),mode:'video',stage:1,generation:1};
+    }
+  }
+  return s;
+}
+function send(s,action,payload={},now=Date.now()) {
+  const r=s.rooms.find(x=>x.id===(payload.roomId??s.roomId));
+  if(!r)return false;
+  const p=r.session,admin=s.view==='admin',valid=!!p&&payload.sessionId===p.id;
+  const editable=admin&&valid&&r.status==='draft';
+  const animator=s.view==='animator'&&valid&&s.roomId===r.id;
+  switch(action){
+    case 'view':
+      if(!['admin','animator','output'].includes(payload.value))return false;
+      if(admin&&r.status==='draft'&&!p.theme&&payload.value!=='admin')return false;
+      s.view=payload.value;
+      if(s.view==='admin')s.screen='rooms';
+      if(s.view==='animator')s.screen=playable(r)?(p.introSeen?'party':'intro'):'unavailable';
+      return true;
+    case 'room':
+      s.roomId=r.id;
+      if(s.view==='animator')s.screen=playable(r)?(p.introSeen?'party':'intro'):'unavailable';
+      return true;
+    case 'home': if(!admin)return false;s.screen='rooms';return true;
+    case 'open-room':
+      if(!admin)return false;s.roomId=r.id;
+      if(r.status==='free'){r.session=newSession(s);r.status='draft';}
+      s.screen=r.status==='draft'?'setup':'details';return true;
+    case 'section': if(!editable||!Number.isInteger(payload.value)||payload.value<0||payload.value>3||(!p.theme&&payload.value!==0))return false;p.section=payload.value;return true;
+    case 'theme': if(!editable||!Object.hasOwn(THEMES,payload.value))return false;p.theme=payload.value;return true;
+    case 'name': if(!editable||typeof payload.value!=='string')return false;p.name=payload.value.slice(0,80);return true;
+    case 'add-photos': {
+      if(!editable||!Array.isArray(payload.items))return false;
+      const items=payload.items.slice(0,10-p.photos.length);
+      for(const item of items)p.photos.push({...item,id:++p.mediaSequence});
+      return items.length>0;
+    }
+    case 'select-mode': if(!editable||!p.photos.length)return false;p.selecting=true;p.selected=[];return true;
+    case 'select-photo':
+      if(!editable||!p.selecting||!p.photos.some(f=>f.id===payload.value))return false;
+      p.selected=p.selected.includes(payload.value)?p.selected.filter(id=>id!==payload.value):[...p.selected,payload.value];return true;
+    case 'select-all':
+      if(!editable||!p.selecting)return false;p.selected=p.selected.length===p.photos.length?[]:p.photos.map(f=>f.id);return true;
+    case 'cancel-selection': if(!editable)return false;p.selecting=false;p.selected=[];return true;
+    case 'delete-photos':
+      if(!editable||!p.selecting||!p.selected.length)return false;
+      p.photos=p.photos.filter(f=>!p.selected.includes(f.id));p.selecting=false;p.selected=[];return true;
+    case 'add-tracks': {
+      if(!editable||!Array.isArray(payload.items))return false;
+      let added=0;
+      for(const item of payload.items){
+        if(p.tracks.length===4)break;
+        if(!item.key||!item.name?.trim()||p.tracks.some(t=>t.key===item.key))continue;
+        p.tracks.push({...item,id:++p.mediaSequence,duration:Number.isFinite(item.duration)&&item.duration>0?item.duration:12});added++;
+      }
+      return added>0;
+    }
+    case 'delete-track': if(!editable||!p.tracks.some(t=>t.id===payload.value))return false;p.tracks=p.tracks.filter(t=>t.id!==payload.value);return true;
+    case 'prepare':
+      if(!editable||!p.theme)return false;
+      p.name=p.name.trim();p.selecting=false;p.selected=[];r.status='ready';enterIdle(p);s.screen='rooms';return true;
+    case 'help': if(!animator||!playable(r))return false;p.introReturn=p.stage;p.intro=0;s.screen='intro';return true;
+    case 'intro-next': if(!animator||s.screen!=='intro'||p.intro>=2)return false;p.intro++;return true;
+    case 'intro-back': if(!animator||s.screen!=='intro'||p.intro<=0)return false;p.intro--;return true;
+    case 'intro-finish':
+      if(!animator||!playable(r)||s.screen!=='intro'||p.intro!==2)return false;
+      p.stage=p.introSeen?p.introReturn:0;p.introSeen=true;s.screen='party';return true;
+    case 'navigate':
+      if(!animator||!playable(r)||!Number.isInteger(payload.value)||payload.value<0||payload.value>3)return false;
+      p.stage=payload.value;return true;
+    case 'next':
+      if(!animator||!playable(r)||p.states[p.stage]!=='done'||p.stage===3)return false;
+      p.stage++;return true;
+    case 'start': {
+      if(!animator||!['ready','active'].includes(r.status)||activeStage(p)!==-1)return false;
+      const i=p.stage;if(i===2&&p.states[i]!=='ready')return false;
+      if(now-p.lastCommandAt<400)return false;
+      p.states[i]='playing';p.starts[i]++;p.lastCommandAt=now;r.status='active';
+      p.output={...offOutput(),mode:i===2?'game':'video',stage:i,generation:p.output.generation+1};return true;
+    }
+    case 'restart':
+      if(!animator||r.status!=='active'||p.stage===2||p.states[p.stage]!=='playing'||now-p.lastCommandAt<400)return false;
+      p.starts[p.stage]++;p.lastCommandAt=now;p.output.generation++;return true;
+    case 'finish':
+      if(!animator||r.status!=='active'||p.states[p.stage]!=='playing')return false;
+      return stageEnded(s,{...payload,stage:p.stage,generation:p.output.generation});
+    case 'qa-stage':
+      if(!animator||!playable(r)||!Number.isInteger(payload.value)||payload.value<0||payload.value>3)return false;
+      p.states=p.states.map(st=>st==='playing'?'stopped':st);p.stage=payload.value;p.states[p.stage]='ready';p.lastCommandAt=-Infinity;
+      r.status='active';enterIdle(p);return true;
+    case 'end-session':
+      if(s.view!=='output'||!valid||!playable(r))return false;
+      r.session=null;r.status='free';return true;
+    case 'close-session':
+      if(!admin||!valid||!playable(r))return false;
+      r.session=null;r.status='free';s.screen='rooms';return true;
+    default:return false;
+  }
+}
+function stageEnded(s,{roomId,sessionId,stage,generation}){
+  const r=s.rooms.find(r=>r.id===roomId),p=r?.session;
+  if(!p||p.id!==sessionId||r.status!=='active'||p.output.stage!==stage||p.output.generation!==generation||p.states[stage]!=='playing')return false;
+  p.states[stage]='done';enterIdle(p);if(stage===3)r.status='awaiting';return true;
+}
+function trackEnded(s,{roomId,sessionId,generation,trackCycle}){
+  const r=s.rooms.find(r=>r.id===roomId),p=r?.session;
+  if(!p||p.id!==sessionId||p.output.mode!=='idle/slideshow'||p.output.generation!==generation||p.output.trackCycle!==trackCycle||!p.tracks.length)return false;
+  p.output.trackIndex=(p.output.trackIndex+1)%p.tracks.length;p.output.trackElapsed=0;p.output.trackCycle++;return true;
+}
+// Accelerated demo clock, not a production media duration or user setting.
+// A single timer advances all rooms; navigation never starts/stops it.
+function advance(s,seconds=1){
+  if(!Number.isFinite(seconds)||seconds<=0)return;
+  for(const r of s.rooms){
+    const p=r.session,o=p?.output;if(!o||o.mode!=='idle/slideshow')continue;
+    if(p.photos.length){const total=o.slideElapsed+seconds;o.slideIndex=(o.slideIndex+Math.floor(total/5))%p.photos.length;o.slideElapsed=total%5;}
+    if(p.tracks.length){
+      o.trackElapsed+=seconds;
+      while(o.trackElapsed>=p.tracks[o.trackIndex].duration){o.trackElapsed-=p.tracks[o.trackIndex].duration;o.trackIndex=(o.trackIndex+1)%p.tracks.length;o.trackCycle++;}
+    }
+  }
+}
+
+// Original conceptual SVGs for this implementation, not approved screenshots or character assets.
+function scene(theme, stage = 0) {
+  const id = `${theme}-${stage}`;
+  const stars = [[32,42],[90,82],[355,37],[395,107],[276,24],[188,44]].map(([x,y]) => `<path d="M${x} ${y-4}v8m-4-4h8" stroke="#fff" stroke-opacity=".45"/>`).join('');
+  let art;
+  if (theme === 'space2') {
+    art = `<rect width="440" height="290" fill="#15264a"/>${stars}<circle cx="300" cy="105" r="69" fill="#9571bb"/><ellipse cx="300" cy="108" rx="108" ry="23" fill="none" stroke="#dcb3d8" stroke-width="13" transform="rotate(-22 300 108)"/><circle cx="89" cy="171" r="27" fill="#64aebc"/><path d="M0 258Q160 164 440 244V290H0" fill="#233557"/>`;
+  } else if (theme === 'dino') {
+    art = `<rect width="440" height="290" fill="#254d44"/><circle cx="322" cy="67" r="40" fill="#d2bd7b"/><path d="M0 205L103 74l111 145 68-88 158 101v58H0" fill="#446b57"/><path d="M0 245Q180 154 440 239V290H0" fill="#163c35"/><g stroke="#80a477" stroke-width="8" fill="#57865e"><path d="M45 240Q86 134 30 49M392 260Q349 136 412 44" fill="none"/><path d="M51 125Q-5 121 8 70Q60 83 51 125M54 164Q112 146 96 108Q53 116 54 164M389 117Q329 100 345 64Q388 66 389 117M381 158Q435 155 437 109Q395 113 381 158"/></g>`;
+  } else if (stage === 0) {
+    art = `<rect width="440" height="290" fill="#263951"/><path d="M0 45H440M0 92H440M0 139H440M75 0V220M365 0V220" stroke="#3d5066" stroke-width="2"/><rect x="27" y="31" width="94" height="108" rx="5" fill="#192b40"/><path d="M40 53h67M40 76h43M40 99h56" stroke="#527c80" stroke-width="8"/><rect x="310" y="51" width="100" height="77" rx="6" fill="#101f30"/><rect x="318" y="59" width="84" height="60" fill="#5c9d9e"/><path d="M352 129v26h25" stroke="#96afb8" stroke-width="8"/><path d="M180 116V56h27l17 29h27l21-29h24v78l-22 51h-62z" fill="#f88836"/><path d="M184 68h18l15 26h-33M274 68h13v26h-26" fill="#7a422d"/><path d="M196 137h29l14 16 15-16h30l-16 39h-53z" fill="#ffe3b5"/><path d="M205 119h12v12h-12M261 119h12v12h-12M231 148h16v10h-16" fill="#252830"/><path d="M183 109v-8q0-49 56-49t58 49v11" fill="none" stroke="#89cbd1" stroke-width="10"/><rect x="174" y="105" width="15" height="32" rx="4" fill="#89cbd1"/><rect x="289" y="105" width="15" height="32" rx="4" fill="#89cbd1"/><path d="M203 180h65l25 48h-115z" fill="#ed7e31"/><path d="M77 201h299v20H77" fill="#a07965"/><rect x="112" y="150" width="78" height="56" rx="4" fill="#172638"/><path d="M296 178v24m0-24 25-18v-22" stroke="#a9bcc2" stroke-width="6"/><rect x="312" y="124" width="18" height="32" rx="8" fill="#344b60"/>`;
+  } else if (stage === 1) {
+    art = `<rect width="440" height="290" fill="#24283e"/>${stars}<path d="M50 71h73v13H50M327 55h73v8h-73M61 167h54v8H61M315 146h61v12h-61" fill="#9b75c5"/><path d="M180 46h89v19h24v23h17v96H144V92h17V65h19" fill="#553d80"/><path d="M174 85h100v88H174" fill="#141f31"/><path d="M176 103h37v16h-37M240 103h37v16h-37" fill="#86e8d3"/><path d="M205 141h40v8h-40" fill="#cd90f1"/><path d="M163 173h131l39 68H119z" fill="#604387"/><path d="M135 116h27M285 126h35M191 55h49" stroke="#8ce8d2" stroke-width="7"/><path d="M40 222h102v9H40M301 201h99v12h-99" fill="#597b96"/>`;
+  } else if (stage === 2) {
+    art = `<rect width="440" height="290" fill="#253d4d"/><path d="M0 90L220 13 440 90M0 165l220-78 220 78" fill="none" stroke="#3c5865"/><path d="M64 122l160-62 153 65-158 74z" fill="#a8ccd0"/><path d="M78 122l146-52 136 55-141 62z" fill="#367a78"/><path d="M64 122v28l155 79 158-77v-27l-158 74z" fill="#21343c"/><path d="M80 154v79h17v-70M345 166v68h17v-76M210 225v41h18v-41" fill="#91abb0"/><path d="M166 107l24-10 24 11-24 12z" fill="#ffbf62"/><path d="M166 107v20l24 11v-18M190 138l24-12v-18" fill="#ed8a38"/><path d="M256 129l23-9 23 10-23 11z" fill="#cda6ed"/><path d="M256 129v18l23 12v-18M279 159l23-12v-17" fill="#9b70bb"/><circle cx="228" cy="144" r="9" fill="#d9e394"/><path d="M33 63l17 6 37 49-14 11-36-42-14-8zM399 70l-15 3-35 51 15 8 33-43 15-7z" fill="#edb99a"/>`;
+  } else {
+    art = `<rect width="440" height="290" fill="#3b344a"/>${stars}<g fill="#8fa6ab"><path d="M66 85h10v21H66M358 102h10v18h-10M111 39h9v17h-9"/></g><path d="M114 197l109-39 110 38-110 44z" fill="#dbc4b2"/><path d="M134 153h177v45H134" fill="#db926f"/><path d="M134 153l88-29 89 29-88 32z" fill="#fff0cf"/><path d="M163 112h119v42H163" fill="#c46e60"/><path d="M163 112l59-22 60 22-59 24z" fill="#ffe6be"/><path d="M163 112v14h17v10h17v-9h18v15h17v-13h22v8h14v-10h14v-15l-59 24z" fill="#fff0cf"/><path d="M183 96V70h8v28M217 101V66h9v36M254 97V72h8v26" stroke="#81babb" stroke-width="6"/><g fill="#ffc16e"><path d="M185 66q-9-8 2-20 10 12-2 20M220 61q-10-9 2-22 11 14-2 22M257 68q-10-8 2-21 11 13-2 21"/></g>`;
+  }
+  return `<svg class="scene" viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${theme === 'voxels' ? ['Условная иллюстрация: Рокки в стримерской','Условная иллюстрация: Глитч','Условная иллюстрация: игровой стол','Условная иллюстрация: воксельный торт'][stage] : 'Временный тематический фон'}"><defs><linearGradient id="shade-${id}" x2="0" y2="1"><stop offset=".3" stop-color="#10151c" stop-opacity="0"/><stop offset="1" stop-color="#10151c" stop-opacity=".95"/></linearGradient></defs>${art}<rect width="440" height="290" fill="url(#shade-${id})"/></svg>`;
+}
+function icon(name, size = 22) {
+  const paths = {
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+    moon:'<path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/>',
+    arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>', back:'<path d="m14 6-6 6 6 6"/>',
+    check:'<path d="m5 12 4 4L19 6"/>', play:'<path d="m9 5 11 7-11 7Z"/>',
+    stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    repeat:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>',
+    list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01"/>',
+    phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/>',
+    photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><path d="m3 17 6-6 4 4 3-3 5 5"/>',
+    music:'<path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="17" cy="16" rx="3" ry="3"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>', close:'<path d="m6 6 12 12M6 18 18 6"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+    gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3Zm0 0h4a3 3 0 1 0-3-3Z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  };
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.info}</svg>`;
+}
+
+const host=document.getElementById('hello-v07');
+const main=host.querySelector('[data-main]');
+const dialog=host.querySelector('dialog');
+const s=createState();
+const escape=text=>String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const room=()=>currentRoom(s);
+const session=()=>room().session;
+const button=(a,label,{kind='',glyph='',value,roomId,disabled=false}={})=>`<button type="button" class="button cursor-interaction ${kind}" data-action="${a}"${value!==undefined?` data-value="${escape(value)}"`:''}${roomId?` data-room="${roomId}"`:''}${disabled?' disabled':''}>${glyph?icon(glyph,20):''}${label}</button>`;
+const status=(st,menu=false)=>`<span class="status ${st}">${icon(({ready:'play',playing:'clock',stopped:'stop',done:'check'})[st],15)}${(menu?MENU_STATUS:STATUS)[st]}</span>`;
+const roomBadge=r=>`<span class="room-status ${['active','awaiting'].includes(r.status)?'active':'free'}">${icon(['active','awaiting'].includes(r.status)?'play':'check',16)}${['active','awaiting'].includes(r.status)?'Идет праздник':'Свободна'}</span>`;
+const subtitle=(r=room())=>[r.name,r.session?.theme?THEMES[r.session.theme]:null,r.session?.name?.trim()].filter(Boolean).map(escape).join(' · ');
+let qaOpen=false;
+let modalScope=null,modalKind='',lastFocus=null,notice='';
+function remember(){
+  // Remember appearance only. Session/media restoration after reload is out of v0.7 scope.
+  try{window.openai?.setWidgetState?.({modelContent:{version:'0.7'},privateContent:{appearance:s.appearance}})?.catch(()=>{});}catch{}
+}
+function demoPhoto(n){
+  const colors=['#7b9fa4','#b78e75','#8986aa','#759886'];const color=colors[n%colors.length];
+  return `<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Демонстрационная фотография"><rect width="360" height="240" fill="${color}"/><circle cx="285" cy="45" r="70" fill="#fff" opacity=".1"/><path d="M0 204Q100 163 182 194T360 179V240H0" fill="#fff" opacity=".2"/><g stroke="#fff2da" stroke-width="2" fill="none"><path d="M93 105q-24 42 5 80M272 86q27 40-3 81M176 76q-14 40 1 58"/></g><ellipse cx="94" cy="72" rx="33" ry="42" fill="#f2bd6d"/><ellipse cx="272" cy="53" rx="28" ry="36" fill="#e9c2a8"/><ellipse cx="177" cy="44" rx="28" ry="35" fill="#d4dcc0"/><path d="M143 165h76v43h-76z" fill="#f1d7b6"/><path d="M140 151h82v17h-82z" fill="#eaba91"/><path d="M181 149v60" stroke="#b36f5a" stroke-width="8"/><text x="20" y="222" fill="#fff" font-size="12" font-family="sans-serif">ДЕМО-ФОТО ${n+1}</text></svg>`;
+}
+function photoImage(f){return f.src?`<img src="${escape(f.src)}" alt="${escape(f.name)}">`:demoPhoto(f.demo??0);}
+function listScreen(){
+  const actions={free:'Подготовить праздник',draft:'Продолжить подготовку',ready:'Ожидает запуска',active:'Посмотреть статус',awaiting:'Завершить праздник'};
+  return `<header class="page-heading"><div class="eyebrow">Администратор</div></header><div class="room-list">${s.rooms.map(r=>{
+    const p=r.session;let current=activeStage(p);if(current<0&&p)current=Math.max(0,p.states.lastIndexOf('done'));
+    return `<article class="room-card" aria-label="${r.name}"><div class="room-card-head"><h2>${r.name}</h2>${roomBadge(r)}</div>${p?`<p class="room-details">${p.theme?THEMES[p.theme]:'Тема не выбрана'}${p.name.trim()?` <span aria-hidden="true">·</span> ${escape(p.name.trim())}`:''}</p><p class="room-meta">${p.photos.length} фото · ${p.tracks.length} мелодий${r.status==='active'?` · Этап ${current+1} из 4`:''}</p>`:'<p class="room-details">Можно готовить следующий праздник</p>'}${r.status==='awaiting'?'<p class="room-reminder">Проверьте комнату перед следующим праздником</p>':''}${button(r.status==='awaiting'?'ask-close':'open-room',actions[r.status],{roomId:r.id,kind:r.status==='free'||r.status==='awaiting'?'primary':''})}</article>`;
+  }).join('')}</div>`;
+}
+function setupHeader(){return `${button('home','Все комнаты',{kind:'back-link',glyph:'back'})}<header class="page-heading"><div class="eyebrow">${escape(room().name)}</div><p class="subtitle">Шаг ${session().section+1} из 4</p></header>`;}
+function navigation(i){return `<div class="actions">${button('section',i===2?'Проверить подготовку':'Далее',{kind:'primary',glyph:'arrow',value:i+1,disabled:!session().theme})}${i>0?button('section','Назад',{kind:'text-button',glyph:'back',value:i-1}):''}</div>`;}
+function summaryContent(r,editable=false){
+  const p=r.session;
+  const edit=(index,label)=>editable?button('section','Изменить',{value:index,kind:'compact ghost'}):'';
+  return `<div class="summary-card"><div class="summary-row"><div><small>Комната</small><strong>${r.name}</strong></div></div>${[['Игровая тема',p.theme?THEMES[p.theme]:'Не выбрана'],['Имя именинника',p.name.trim()||'Не указано']].map(([label,value])=>`<div class="summary-row"><div><small>${label}</small><strong>${escape(value)}</strong></div>${edit(0,label)}</div>`).join('')}<details class="media-details"><summary>Фотографии <span>${p.photos.length} из 10</span><span class="chevron" aria-hidden="true">⌄</span></summary>${p.photos.length?`<div class="photo-grid">${p.photos.map(f=>`<div class="photo-card">${photoImage(f)}<span>${escape(f.name)}</span></div>`).join('')}</div>`:'<p>Фотографий нет</p>'}${edit(1,'Фотографии')}</details><details class="media-details"><summary>Музыка <span>${p.tracks.length} из 4</span><span class="chevron" aria-hidden="true">⌄</span></summary>${p.tracks.length?`<ol class="summary-playlist">${p.tracks.map(t=>`<li>${escape(t.name)}</li>`).join('')}</ol>`:'<p>Мелодий нет</p>'}${edit(2,'Музыка')}</details></div>`;
+}
+
+function setupScreen(){
+  const p=session(),i=p.section;let content='';
+  if(i===0)content=`<label class="field-label" for="birthday-name">Имя именинника <span>· необязательно</span></label><div class="name-field"><input id="birthday-name" type="text" maxlength="80" value="${escape(p.name)}" placeholder="Можно оставить пустым" autocomplete="off"></div><div class="section-head"><h2>Выбери игровую тему</h2></div><p class="section-description">Она задаст настроение всему празднику.</p><div class="theme-list" role="radiogroup" aria-label="Игровая тема">${Object.entries(THEMES).map(([key,title])=>`<button type="button" class="theme-card cursor-interaction" role="radio" aria-checked="${p.theme===key}" data-action="theme" data-value="${key}"><div class="theme-thumb">${scene(key)}</div><div class="theme-copy"><strong>${title}</strong><small>${key==='voxels'?'Условная иллюстрация':'Временный фон'}</small></div><span class="selection-dot">${p.theme===key?icon('check',16):''}</span></button>`).join('')}</div>${!p.theme?'<p class="helper">Выбери тему стола, чтобы продолжить.</p>':''}${navigation(i)}`;
+  if(i===1)content=`<div class="section-head"><h2>Фотографии</h2><span class="counter">${p.photos.length} из 10</span></div><p class="section-description">Фотографии автоматически сменяются, пока игра ожидает запуска следующего этапа.</p>${p.photos.length?`<div class="selection-tools">${p.selecting?`<strong>Выбрано: ${p.selected.length}</strong>${button('select-all',p.selected.length===p.photos.length?'Снять выделение':'Выбрать все',{kind:'compact'})}${button('cancel-selection','Отмена',{kind:'compact ghost'})}`:button('select-mode','Выбрать',{kind:'compact'})}</div><div class="photo-grid">${p.photos.map(f=>`<${p.selecting?'label':'div'} class="photo-card ${p.selected.includes(f.id)?'is-selected':''}">${photoImage(f)}${p.selecting?`<input type="checkbox" data-photo="${f.id}" aria-label="Выбрать ${escape(f.name)}"${p.selected.includes(f.id)?' checked':''}>`:''}<span>${escape(f.name)}</span></${p.selecting?'label':'div'}>`).join('')}</div>`:`<div class="empty-state"><div class="empty-icon">${icon('photo',30)}</div><h3>Фотографии пока не добавлены</h3><p>Выбери один или несколько снимков.</p></div>`}${p.selecting?`<div class="actions">${button('ask-delete-photos',`Удалить выбранные (${p.selected.length})`,{kind:'primary',disabled:!p.selected.length})}</div>`:`<div class="actions"><label class="button upload-button cursor-interaction ${p.photos.length>=10?'disabled':''}">${icon('plus',20)}Добавить фотографии<input type="file" data-upload="photos" accept="image/*" multiple${p.photos.length>=10?' disabled':''}></label>${p.photos.length>=10?'<p class="helper">Лимит — 10 фотографий. Удали снимки, чтобы добавить новые.</p>':button('demo-photos','Добавить 3 демо-фото',{kind:'demo-action',glyph:'photo'})}</div>`}${navigation(i)}`;
+  if(i===2)content=`<div class="section-head"><h2>Музыка</h2><span class="counter">${p.tracks.length} из 4</span></div><p class="section-description">Мелодии звучат по очереди во время слайд-шоу. После последней снова начинается первая.</p>${p.tracks.length?`<ol class="track-list">${p.tracks.map((t,index)=>`<li class="file-card"><span class="track-number">${index+1}</span><div class="file-copy"><strong>${escape(t.name)}</strong><small>${icon('check',14)}Добавлена в очередь</small></div><button type="button" class="icon-button cursor-interaction" data-action="delete-track" data-value="${t.id}" aria-label="Удалить мелодию ${index+1}: ${escape(t.name)}">${icon('close',18)}</button></li>`).join('')}</ol>`:`<div class="empty-state"><div class="empty-icon">${icon('music',30)}</div><h3>0 мелодий</h3><p>Добавь до четырёх разных композиций.</p></div>`}<div class="actions"><label class="button upload-button cursor-interaction ${p.tracks.length>=4?'disabled':''}">${icon('plus',20)}Добавить музыку<input type="file" data-upload="tracks" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" multiple${p.tracks.length>=4?' disabled':''}></label>${p.tracks.length>=4?'<p class="helper">Лимит — 4 мелодии. Для добавления удали одну из текущих.</p>':button('demo-tracks','Выбрать демо-мелодии',{kind:'demo-action',glyph:'music'})}</div><p class="helper">Очередь показана в полученном порядке выбора файлов.</p>${navigation(i)}`;
+  if(i===3)content=`<p class="section-description">Проверь настройки ${escape(room().name)}.</p>${summaryContent(room(),true)}<div class="actions">${button('prepare','Подготовить праздник',{kind:'primary',glyph:'check',disabled:!p.theme})}${!p.theme?'<p class="helper">Выбери игровую тему на шаге «Праздник».</p>':''}${button('section','Назад',{kind:'text-button',glyph:'back',value:2})}</div><p class="helper">Настройки закрепятся. Первый ролик аниматор запустит вручную.</p>`;
+  return `${setupHeader()}<nav class="tabs" aria-label="Шаги подготовки">${['Праздник','Фото','Музыка','Готово'].map((title,index)=>`<button class="cursor-interaction" data-action="section" data-value="${index}"${index>0&&!p.theme?' disabled':''} aria-current="${index===i?'step':'false'}">${title}</button>`).join('')}</nav><section>${content}</section>`;
+}
+function detailScreen(){
+  const r=room(),p=r.session;
+  return `${button('home','Все комнаты',{kind:'back-link',glyph:'back'})}<header class="page-heading"><div class="eyebrow">Администратор · ${r.name}</div><h1>${r.status==='ready'?'Настройки праздника':'Статус праздника'}</h1><div class="detail-status">${roomBadge(r)}</div></header>${summaryContent(r)}<div class="stage-status-list">${STAGES.map((st,i)=>`<div><span>${i+1}. ${st.title}</span>${status(p.states[i])}</div>`).join('')}</div><div class="actions">${button('ask-close','Завершить сессию',{kind:'primary'})}</div>`;
+}
+const intros=[['Праздник в твоих руках','Ты управляешь праздником с телефона. Администратор уже настроил игровую тему и оборудование.','phone'],['Четыре простых этапа','Читай инструкцию, запускай нужный этап и следуй подсказкам на экране.','list'],['У тебя есть запасной план','Видео можно начать заново, а через меню «Этапы» — вернуться к нужному моменту.','repeat']];
+function introScreen(){
+  const p=session(),[title,text,glyph]=intros[p.intro];
+  return `<div class="eyebrow">Знакомство с админкой · ${room().name}</div><div class="intro-top"><span>${p.intro+1} / 3</span></div><div class="intro-progress" aria-hidden="true">${intros.map((_,i)=>`<span class="${i<=p.intro?'filled':''}"></span>`).join('')}</div><div class="intro-illustration">${icon(glyph,92)}</div><section class="intro-content"><h1>${title}</h1><p>${text}</p></section><div class="actions">${button(p.intro===2?'intro-finish':'intro-next',p.intro===2?'Приступить к празднику':'Далее',{kind:'primary',glyph:'arrow'})}${p.intro>0?button('intro-back','Назад',{kind:'text-button',glyph:'back'}):''}</div>`;
+}
+function partyScreen(){
+  const r=room(),p=r.session,i=p.stage,st=p.states[i],stage=STAGES[i],active=activeStage(p),blocked=active!==-1&&active!==i,finished=r.status==='awaiting';
+  let text=stage.instruction,glyph='info',actions='';
+  if(finished){text='<strong>Поздравление завершено</strong>Администратор завершит сессию после проверки комнаты.';glyph='check';}
+  else if(st==='ready')actions=button('start',stage.action,{kind:'primary',glyph:'play',disabled:blocked});
+  else if(st==='playing'){
+    text=i===2?'<strong>Игра идёт</strong>Мини-игры сменяются автоматически.':'<strong>Ролик воспроизводится</strong>Дождись завершения. При необходимости его можно начать заново.';glyph='clock';
+    if(i!==2)actions=button('restart','Начать заново',{glyph:'repeat'});
+    actions+=button('finish','Сымитировать завершение',{kind:'demo-action',glyph:'check'})+'<p class="demo-caption">Демонстрационное действие</p>';
+  }else if(st==='stopped'){
+    text='<strong>Ролик остановлен</strong>Когда будете готовы, запусти его с начала.';glyph='stop';actions=button('start','Запустить заново',{kind:'primary',glyph:'repeat',disabled:blocked});
+  }else if(st==='done'){
+    text='<strong>Этап завершён</strong>Можно переходить к следующей части праздника.';glyph='check';
+    if(i<3)actions=button('next','Следующий этап',{kind:'primary',glyph:'arrow'});
+    if(i!==2)actions+=button('start','Повторить ролик',{glyph:'repeat',disabled:blocked});
+  }
+  return `<header class="party-heading"><div><h1>Праздник ДР</h1><p class="subtitle">${subtitle()}</p></div>${button('menu','Этапы',{kind:'compact',glyph:'list'})}</header><div class="stage-meta"><span class="stage-count">ЭТАП ${i+1} ИЗ 4</span>${status(st)}</div><nav class="stage-progress" aria-label="Выбор этапа">${STAGES.map((t,j)=>`<button class="cursor-interaction ${p.states[j]==='done'?'completed':''}" data-action="navigate" data-value="${j}" aria-label="Этап ${j+1}: ${t.title}"${j===i?' aria-current="step"':''}><span></span></button>`).join('')}</nav><div class="story-card">${scene(p.theme,i)}<span class="art-label">${p.theme==='voxels'?'КОНЦЕПТ · SVG':'ВРЕМЕННЫЙ ФОН'}</span><h2>${stage.title}</h2></div><div class="info-block ${st==='done'||finished?'success':''}" aria-live="polite">${icon(glyph,21)}<div>${text}</div></div>${blocked&&!finished?`<div class="active-notice">Сейчас идёт этап ${active+1}. Вернись к нему, чтобы продолжить управление.${button('navigate','Вернуться к активному этапу',{value:active,glyph:'back'})}</div>`:''}<div class="actions party-actions">${actions}</div>`;
+}
+function unavailableScreen(){return `<header class="page-heading"><div class="eyebrow">Аниматор · ${room().name}</div><h1>Праздник ещё<br>не подготовлен</h1></header><div class="info-block">${icon('clock',22)}<p>Администратор подготовит комнату, и здесь появится программа праздника.</p></div>`;}
+function outputScreen(){
+  const r=room(),p=r.session;
+  if(!p)return `<header class="page-heading"><div class="eyebrow">${r.name}</div><h1>Комната свободна</h1></header><p class="section-description">Можно подготовить следующий праздник.</p>${button('view-admin','К подготовке',{kind:'primary'})}`;
+  return `<header class="page-heading"><div class="eyebrow">${r.name}</div><h1>Сводка праздника</h1></header>${summaryContent(r)}${playable(r)?button('ask-end-session','Завершить сессию',{kind:'primary'}):'<p class="helper">Праздник ещё не подготовлен.</p>'}`;
+}
+function render(){
+  host.dataset.theme=s.appearance;
+  host.querySelector('[data-theme-toggle]').innerHTML=icon(s.appearance==='dark'?'sun':'moon',21);
+  host.querySelector('[data-theme-toggle]').setAttribute('aria-label',s.appearance==='dark'?'Включить светлую тему':'Включить тёмную тему');
+  host.querySelectorAll('[data-view]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.view===s.view));b.disabled=s.view==='admin'&&room().status==='draft'&&!session().theme&&b.dataset.view!=='admin';});
+  host.querySelector('[data-room-picker]').innerHTML=s.view!=='output'?'':`<label class="room-picker">Комната<select data-room-select aria-label="Комната">${s.rooms.map(r=>`<option value="${r.id}"${r.id===s.roomId?' selected':''}>${r.name}</option>`).join('')}</select></label>`;
+  main.innerHTML=s.view==='admin'?(s.screen==='rooms'?listScreen():s.screen==='setup'?setupScreen():detailScreen()):s.view==='output'?outputScreen():!playable(room())?unavailableScreen():s.screen==='intro'?introScreen():partyScreen();
+  if(s.view==='animator'&&playable(room())&&s.screen==='party')main.insertAdjacentHTML('beforeend',`<div class="qa-panel">${button('qa-toggle',qaOpen?'Скрыть QA':'QA · переключить этап',{kind:'demo-action'})}${qaOpen?`<p>Только для тестирования: останавливает текущий контент и открывает выбранный этап готовым к запуску.</p><div class="qa-buttons">${STAGES.map((t,i)=>button('qa-stage',String(i+1),{value:i,kind:'compact'})).join('')}</div>`:''}</div>`);
+  const noticeEl=host.querySelector('[data-notice]');noticeEl.textContent=notice;noticeEl.hidden=!notice;
+}
+function openDialog(kind,payload={}){
+  lastFocus=document.activeElement;modalKind=kind;
+  const r=s.rooms.find(r=>r.id===(payload.roomId??s.roomId));modalScope=context(s,r);
+  const p=r.session;let body='',title='';
+  if(kind==='photos'){title=`Удалить ${p.selected.length} ${p.selected.length===1?'фотографию':'фотографии'}?`;body=`<p>Будут удалены только выбранные снимки в ${r.name}.</p><div class="actions">${button('confirm-photos','Удалить',{kind:'primary'})}${button('cancel-dialog','Отмена',{kind:'ghost'})}</div>`;}
+  if(kind==='close'){title=`Завершить праздник в ${r.name}?`;body=`<p>Имя, фотографии, музыка, тема и прогресс этого праздника будут сброшены. Показ и музыка остановятся.</p><div class="actions">${button('confirm-close','Завершить праздник',{kind:'primary'})}${button('cancel-dialog','Отмена',{kind:'ghost'})}</div>`;}
+  if(kind==='tracks'){title='Демо-мелодии';body=`<p>Нажимай в нужном порядке. Каждая мелодия сразу попадает в очередь.</p><div class="demo-track-picker">${DEMO_TRACKS.map((t,i)=>button('add-demo-track',`${i+1}. ${escape(t.name)}`,{value:i,disabled:p.tracks.some(x=>x.key===t.key)||p.tracks.length>=4})).join('')}</div><p class="picker-count">${p.tracks.length} из 4</p>${button('cancel-dialog','Готово',{kind:'primary'})}`;}
+  if(kind==='stages'){title='Этапы праздника';body=`<div class="stage-menu-list">${STAGES.map((st,i)=>`<button class="stage-menu-item cursor-interaction" data-action="navigate" data-value="${i}"${p.stage===i?' aria-current="step"':''}><span class="stage-number">${i+1}</span><span><strong>${st.title}</strong>${status(p.states[i],true)}</span></button>`).join('')}</div>${button('help','Как пользоваться',{glyph:'info',kind:'ghost'})}`;}
+  dialog.innerHTML=`<div class="dialog-heading"><h2 id="hello-dialog-title">${title}</h2><button class="icon-button cursor-interaction" data-action="cancel-dialog" aria-label="Закрыть диалог">${icon('close')}</button></div>${body}`;
+  if(!dialog.open)dialog.showModal();
+}
+function closeDialog(){dialog.close();modalKind='';modalScope=null;}
+function releasePhotos(photos){for(const f of photos)if(f.src?.startsWith('blob:'))URL.revokeObjectURL(f.src);}
+host.addEventListener('click',e=>{
+  if(e.detail>1)return;
+  const appearance=e.target.closest('[data-theme-toggle]');if(appearance){s.appearance=s.appearance==='dark'?'light':'dark';render();remember();return;}
+  const view=e.target.closest('[data-view]');if(view){send(s,'view',{value:view.dataset.view});notice='';render();remember();return;}
+  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+  const action=b.dataset.action, numeric=['section','navigate','delete-track','add-demo-track'];
+  let payload={...context(s),value:numeric.includes(action)?Number(b.dataset.value):b.dataset.value};
+  if(b.dataset.room){const r=s.rooms.find(r=>r.id===Number(b.dataset.room));payload={...context(s,r),value:payload.value};}
+  if(action==='view-admin'){send(s,'view',{value:'admin'});render();return;}
+  if(action==='qa-toggle'){qaOpen=!qaOpen;render();return;}
+  if(action==='qa-stage'){send(s,'qa-stage',{...payload,value:Number(b.dataset.value)});render();return;}
+  if(action==='ask-end-session'){openDialog('close');modalKind='end-session';return;}
+  if(action==='cancel-dialog'){closeDialog();return;}
+  if(action==='ask-delete-photos'){openDialog('photos');return;}
+  if(action==='ask-close'){openDialog('close',payload);return;}
+  if(action==='demo-tracks'){openDialog('tracks');return;}
+  if(action==='menu'){openDialog('stages');return;}
+  if(action==='add-demo-track'){
+    if(send(s,'add-tracks',{...modalScope,items:[{...DEMO_TRACKS[payload.value],source:'demo'}]})){render();openDialog('tracks',modalScope);}return;
+  }
+  if(action==='confirm-photos'){
+    const r=s.rooms.find(r=>r.id===modalScope.roomId),removed=r.session?.photos.filter(f=>r.session.selected.includes(f.id))??[];
+    const ok=send(s,'delete-photos',modalScope);if(ok)releasePhotos(removed);closeDialog();render();return;
+  }
+  if(action==='confirm-close'){
+    const r=s.rooms.find(r=>r.id===modalScope.roomId),photos=r.session?.photos??[];
+    const ok=send(s,modalKind==='end-session'?'end-session':'close-session',modalScope);if(ok)releasePhotos(photos);closeDialog();render();return;
+  }
+  if(action==='demo-photos'){
+    const p=session();send(s,'add-photos',{...payload,items:Array.from({length:3},(_,i)=>({name:`Демо-фото ${p.mediaSequence+i+1}`,demo:p.mediaSequence+i}))});notice='';render();return;
+  }
+  if(action==='clear-name'){send(s,'name',{...payload,value:''});const input=host.querySelector('#birthday-name');if(input){input.value='';input.focus();}return;}
+  if(action==='track-ended'){
+    const o=session()?.output;if(o)trackEnded(s,{...payload,generation:o.generation,trackCycle:o.trackCycle});render();return;
+  }
+  if(send(s,action,payload)){
+    if(dialog.open)closeDialog();notice='';render();remember();
+    const replacement=[...main.querySelectorAll('[data-action]')].find(x=>x.dataset.action===action&&x.dataset.value===b.dataset.value);
+    if(['theme','select-all','delete-track'].includes(action))replacement?.focus({preventScroll:true});
+  }
+});
+host.addEventListener('input',e=>{if(e.target.id==='birthday-name')send(s,'name',{...context(s),value:e.target.value});});
+host.addEventListener('change',e=>{
+  const input=e.target;
+  if(input.matches('[data-room-select]')){send(s,'room',{roomId:Number(input.value)});notice='';render();return;}
+  if(input.matches('[data-photo]')){send(s,'select-photo',{...context(s),value:Number(input.dataset.photo)});render();host.querySelector(`[data-photo="${input.dataset.photo}"]`)?.focus({preventScroll:true});return;}
+  if(input.matches('[data-upload]')){
+    const scope=context(s),p=session(),files=[...input.files];if(!files.length)return;
+    if(input.dataset.upload==='photos'){
+      const available=10-p.photos.length,valid=files.filter(f=>f.type.startsWith('image/'));
+      const items=valid.slice(0,available).map(f=>({name:f.name,src:URL.createObjectURL(f)}));
+      if(!send(s,'add-photos',{...scope,items}))releasePhotos(items);
+      notice=valid.length<files.length?'Часть файлов не распознана как изображения.':valid.length>available?`Добавлено ${items.length}. Лимит — 10 фотографий.`:'';
+    }else{
+      const valid=files.filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(f.name));
+      const before=p.tracks.length;
+      // FileList order is captured synchronously before any processing; never completion order.
+      send(s,'add-tracks',{...scope,items:valid.map(f=>({key:`file:${f.name}:${f.size}:${f.lastModified}`,name:f.name,source:'file',duration:12}))});
+      notice=p.tracks.length-before<files.length?'Добавлены доступные разные мелодии. Лимит — 4; повторные и неаудиофайлы пропущены.':'';
+    }
+    render();
+  }
+});
+host.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.hidden=true;const label=document.createElement('span');label.className='image-error';label.textContent='Предпросмотр недоступен';e.target.after(label);}},true);
+dialog.addEventListener('cancel',()=>{modalKind='';modalScope=null;});
+dialog.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});});
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeDialog();}});
+function restoreAppearance(saved){const appearance=saved?.privateContent?.appearance;if(['light','dark'].includes(appearance))s.appearance=appearance;}
+restoreAppearance(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState){restoreAppearance(event.detail.globals.widgetState);render();}});
+const timer=setInterval(()=>{
+  if(!host.isConnected){clearInterval(timer);return;}
+  advance(s,1);
+
+},1000);
+render();
+
+})();
+</script>
+</body></html>

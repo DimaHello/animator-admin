@@ -1,0 +1,12 @@
+{
+  "name": "hello-dr-mobile-v07",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check dist/app.js && node --check dist/model.js && node --check dist/art.js && node build.mjs",
+    "test": "node --test tests/model.test.mjs"
+  }
+}
